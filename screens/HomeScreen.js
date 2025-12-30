@@ -1,13 +1,32 @@
-import { View, Text, Button } from 'react-native';
+import { View, Text, Button, StyleSheet } from 'react-native';
 
 export default function HomeScreen({ navigation }) {
   return (
-    <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-      <Text>Home Screen</Text>
-      <Button 
-        title="Go to Details" 
-        onPress={() => navigation.navigate('Details')} 
+    <View style={styles.container}>
+      <Text style={styles.title}>Travel Destinations</Text>
+      
+      <Button
+        title="Go to Paris"
+        onPress={() => navigation.navigate('Details', { place: 'Paris', rating: 5 })}
+      />
+
+      <Button
+        title="Go to London"
+        onPress={() => navigation.navigate('Details', { place: 'London', rating: 4 })}
       />
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  title: {
+    fontSize: 24,
+    marginBottom: 20,
+  },
+});
+
